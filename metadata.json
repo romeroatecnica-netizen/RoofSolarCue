@@ -1,0 +1,6 @@
+{
+  "name": "RoofSolarCue — Solar Self-Consumption, Battery & ROI Payback Simulator",
+  "description": "100% client-side deterministic solar self-consumption, battery storage, surplus net-metering, and ROI payback simulator with roof tilt, orientation, shading, RoofSolarCueSvg schematic, and WhatsApp shareable URLs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
