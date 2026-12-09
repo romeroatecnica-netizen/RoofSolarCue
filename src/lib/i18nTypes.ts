@@ -10,16 +10,6 @@ export interface FaqItem {
   a: string;
 }
 
-export interface AffiliateProductCopy {
-  id: string;
-  category: string;
-  title: string;
-  subtitle: string;
-  priceDisplay: string;
-  searchQuery: string;
-  ctaLabel: string;
-}
-
 export interface TranslationBundle {
   seoTitle: string;
   seoDescription: string;
@@ -135,13 +125,6 @@ export interface TranslationBundle {
   savedStopCompareBtn: string;
   savedDeleteBtn: string;
   comparingBannerTitle: string;
-  adLabel: string;
-  adTopComment: string;
-  adBottomComment: string;
-  affiliateTitle: string;
-  affiliateSubtitle: string;
-  affiliateDisclosure: string;
-  affiliateProducts: AffiliateProductCopy[];
   guideTitle: string;
   guideSubtitle: string;
   guideArticles: GuideArticle[];

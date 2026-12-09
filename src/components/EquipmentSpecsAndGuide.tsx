@@ -3,12 +3,11 @@ import {
   AlertTriangle,
   BatteryCharging,
   Cpu,
-  ExternalLink,
   Layers,
   ShieldAlert,
   Wrench,
 } from 'lucide-react';
-import { buildAmazonEsAffiliateUrl, SupportedLang } from '../config/site';
+import { SupportedLang } from '../config/site';
 import { computeEquipmentSizing } from '../lib/equipmentSizing';
 import { EQUIPMENT_TRANSLATIONS } from '../lib/equipmentTranslations';
 import { TranslationBundle } from '../lib/i18nTypes';
@@ -29,11 +28,6 @@ export const EquipmentSpecsAndGuide: React.FC<EquipmentSpecsAndGuideProps> = ({
   const copy = EQUIPMENT_TRANSLATIONS[lang];
   const mountingInfo = copy.mountings[sizing.mountingStructure];
 
-  const amazonToolsHref = buildAmazonEsAffiliateUrl(
-    'pinza amperimétrica medidor consumo solar inversor protecciones',
-    'search'
-  );
-
   return (
     <section
       id="equipment-guide"
@@ -42,28 +36,16 @@ export const EquipmentSpecsAndGuide: React.FC<EquipmentSpecsAndGuideProps> = ({
     >
       {/* Part 1: Tailored Hardware Specifications / Bill of Materials */}
       <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 print-surface print-break-avoid">
-        <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
-          <div>
-            <h2
-              id="equipment-guide-heading"
-              className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
-            >
-              {copy.sectionTitle}
-            </h2>
-            <p className="text-sm text-[#475569] mt-1 max-w-3xl">
-              {copy.sectionSubtitle}
-            </p>
-          </div>
-
-          <a
-            href={amazonToolsHref}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-[#1E40AF] bg-[#EFF6FF] border border-[#BFDBFE] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap shrink-0"
+        <div className="pb-4 border-b border-[#E2E8F0]">
+          <h2
+            id="equipment-guide-heading"
+            className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
           >
-            <span>{copy.amazonKitCta}</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          </a>
+            {copy.sectionTitle}
+          </h2>
+          <p className="text-sm text-[#475569] mt-1 max-w-3xl">
+            {copy.sectionSubtitle}
+          </p>
         </div>
 
         {/* 4 Core Hardware Spec Cards */}

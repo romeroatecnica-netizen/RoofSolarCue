@@ -7,23 +7,34 @@ import {
   Printer,
   RotateCcw,
 } from 'lucide-react';
-import { AdSlot } from './components/AdSlot';
-import { AffiliateShowcase } from './components/AffiliateShowcase';
+import {
+  CookieConsentBanner,
+  loadCookieConsent,
+  saveCookieConsent,
+} from './components/CookieConsentBanner';
 import { EditorialSeoSection } from './components/EditorialSeoSection';
 import { EquipmentSpecsAndGuide } from './components/EquipmentSpecsAndGuide';
+import { LegalPageView } from './components/LegalPageView';
 import { PaybackChartSvg } from './components/PaybackChartSvg';
 import { RoofSolarCueSvg } from './components/RoofSolarCueSvg';
 import { SavedScenariosPanel } from './components/SavedScenariosPanel';
 import { SimulatorControls } from './components/SimulatorControls';
-import { LANG_META, SUPPORTED_LANGS, SupportedLang } from './config/site';
+import {
+  LANG_META,
+  LegalPageKey,
+  SUPPORTED_LANGS,
+  SupportedLang,
+} from './config/site';
 import { EQUIPMENT_TRANSLATIONS } from './lib/equipmentTranslations';
 import {
   detectInitialLanguage,
+  detectInitialPage,
   persistLanguagePreference,
+  syncBrowserUrlParams,
   syncSeoAndDocumentMeta,
-  syncUrlLanguageParam,
   TRANSLATIONS,
 } from './lib/i18n';
+import { LEGAL_TRANSLATIONS } from './lib/legalTranslations';
 import {
   buildShareablePageUrl,
   buildWhatsAppShareUrl,
@@ -48,8 +59,13 @@ const MILESTONE_YEARS = [1, 3, 5, 10, 15, 20, 25];
 
 export default function App() {
   const [lang, setLang] = useState<SupportedLang>(() => detectInitialLanguage());
+  const [activePage, setActivePage] = useState<LegalPageKey | null>(() => detectInitialPage());
   const [loadedFromShare, setLoadedFromShare] = useState<boolean>(false);
   const [sharedLabel, setSharedLabel] = useState<string | undefined>(undefined);
+  const [cookieConsent, setCookieConsent] = useState(() => loadCookieConsent());
+  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(
+    () => loadCookieConsent() === null
+  );
 
   const [inputs, setInputs] = useState<SolarInputs>(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
@@ -77,7 +93,7 @@ export default function App() {
     }
   }, []);
 
-  // Listen for hash changes if user pastes or navigates back
+  // Listen for hash changes or browser popstate
   useEffect(() => {
     const handleHashChange = () => {
       const decoded = decodeScenarioFromHash(window.location.hash);
@@ -87,32 +103,67 @@ export default function App() {
         setSharedLabel(decoded.label);
       }
     };
+    const handlePopState = () => {
+      setActivePage(detectInitialPage());
+      setLang(detectInitialLanguage());
+    };
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, []);
 
   // Synchronize SEO metadata, dir="rtl" for Arabic, canonical, hreflang, and JSON-LD
   useEffect(() => {
-    syncSeoAndDocumentMeta(lang);
+    syncSeoAndDocumentMeta(lang, activePage);
     persistLanguagePreference(lang);
-  }, [lang]);
+  }, [lang, activePage]);
 
-  // Keep URL #c= hash smoothly updated in browser address bar as user adjusts parameters
+  // Keep URL #c= hash smoothly updated when on simulator view
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || activePage !== null) return;
     const hash = encodeScenarioToHash(inputs);
     const url = new URL(window.location.href);
     if (url.hash !== hash) {
       window.history.replaceState(null, '', `${url.pathname}${url.search}${hash}`);
     }
-  }, [inputs]);
+  }, [inputs, activePage]);
 
   const t = TRANSLATIONS[lang];
+  const legalT = LEGAL_TRANSLATIONS[lang];
   const simulation = useMemo(() => runSolarSimulation(inputs), [inputs]);
 
   const handleLanguageChange = (nextLang: SupportedLang) => {
     setLang(nextLang);
-    syncUrlLanguageParam(nextLang);
+    syncBrowserUrlParams(nextLang, activePage);
+  };
+
+  const navigateToPage = (page: LegalPageKey | null, sectionId?: string) => {
+    setActivePage(page);
+    syncBrowserUrlParams(lang, page);
+    if (page !== null) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (sectionId) {
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 40);
+    }
+  };
+
+  const buildPageHref = (page: LegalPageKey | null): string => {
+    const params = new URLSearchParams();
+    if (lang !== 'en') params.set('lang', lang);
+    if (page) params.set('page', page);
+    const qs = params.toString();
+    return qs ? `/?${qs}` : '/';
+  };
+
+  const handleSaveCookieConsent = (advertising: boolean) => {
+    const saved = saveCookieConsent(advertising);
+    setCookieConsent(saved);
+    setCookieBannerOpen(false);
   };
 
   const handleReset = () => {
@@ -208,7 +259,11 @@ export default function App() {
       <header className="no-print bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           <a
-            href="#simulator"
+            href={buildPageHref(null)}
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToPage(null, 'simulator');
+            }}
             className="font-display text-lg font-extrabold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0"
           >
             RoofSolarCue
@@ -220,33 +275,63 @@ export default function App() {
           >
             <a
               href="#simulator"
+              onClick={(e) => {
+                if (activePage !== null) {
+                  e.preventDefault();
+                  navigateToPage(null, 'simulator');
+                }
+              }}
               className="hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
             >
               {t.navSimulator}
             </a>
             <a
               href="#comparison"
+              onClick={(e) => {
+                if (activePage !== null) {
+                  e.preventDefault();
+                  navigateToPage(null, 'comparison');
+                }
+              }}
               className="hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
             >
               {t.navComparison}
             </a>
             <a
               href="#equipment-guide"
+              onClick={(e) => {
+                if (activePage !== null) {
+                  e.preventDefault();
+                  navigateToPage(null, 'equipment-guide');
+                }
+              }}
               className="hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
             >
               {EQUIPMENT_TRANSLATIONS[lang].navEquipment}
             </a>
             <a
               href="#saved"
+              onClick={(e) => {
+                if (activePage !== null) {
+                  e.preventDefault();
+                  navigateToPage(null, 'saved');
+                }
+              }}
               className="hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
             >
               {t.navSaved}
             </a>
             <a
-              href="#hardware"
+              href="#guide"
+              onClick={(e) => {
+                if (activePage !== null) {
+                  e.preventDefault();
+                  navigateToPage(null, 'guide');
+                }
+              }}
               className="hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
             >
-              {t.navHardware}
+              {t.navGuide}
             </a>
           </nav>
 
@@ -292,6 +377,16 @@ export default function App() {
       </div>
 
       <main className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+        {activePage !== null ? (
+          <LegalPageView
+            page={activePage}
+            lang={lang}
+            onBackToSimulator={() => navigateToPage(null)}
+            onOpenCookieSettings={() => setCookieBannerOpen(true)}
+            onNavigatePage={(p) => navigateToPage(p)}
+          />
+        ) : (
+          <>
         {/* Hero Header + 10-Language Selector */}
         <section id="simulator" className="no-print mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
@@ -655,13 +750,6 @@ export default function App() {
         {/* Dynamic Equipment Specifications & Tailored Mounting/Installation Guide */}
         <EquipmentSpecsAndGuide inputs={inputs} lang={lang} t={t} />
 
-        {/* Display Ad Slot 1 (Zero CLS, between calculator/charts and saved/affiliate/SEO) */}
-        <AdSlot
-          slotId="top-leaderboard"
-          adLabel={t.adLabel}
-          developerComment={t.adTopComment}
-        />
-
         {/* Local Storage Scenarios, Notes & JSON Backup */}
         <SavedScenariosPanel
           activeInputs={inputs}
@@ -677,39 +765,85 @@ export default function App() {
           t={t}
         />
 
-        {/* High-Ticket Affiliate Gear on Amazon.es (tag=bastelar-21) */}
-        <AffiliateShowcase t={t} />
-
         {/* Editorial SEO Guide, Interactive FAQ & Transparent Disclaimer */}
-        <EditorialSeoSection t={t} />
-
-        {/* Display Ad Slot 2 (Bottom, hidden on print) */}
-        <AdSlot
-          slotId="bottom-leaderboard"
-          adLabel={t.adLabel}
-          developerComment={t.adBottomComment}
-        />
+        <EditorialSeoSection t={t} lang={lang} />
+          </>
+        )}
       </main>
 
-      <footer className="no-print bg-white border-t border-[#E2E8F0] py-6">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#475569]">
-          <p className="font-medium text-[#0F172A]">{t.footerCopyright}</p>
-          <div className="flex flex-wrap items-center gap-3">
-            {SUPPORTED_LANGS.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => handleLanguageChange(code)}
-                className={`hover:text-[#1E40AF] transition-colors cursor-pointer ${
-                  lang === code ? 'font-bold text-[#1E40AF] underline' : ''
+      <footer className="no-print bg-white border-t border-[#E2E8F0] py-7">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4 text-xs text-[#475569]">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="font-semibold text-[#0F172A]">{t.footerCopyright}</p>
+
+            {/* Single-click Legal & Trust Links visible on every view */}
+            <nav aria-label="Legal & Trust Links" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a
+                href={buildPageHref(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToPage(null);
+                }}
+                className={`hover:text-[#1E40AF] transition-colors ${
+                  activePage === null ? 'font-semibold text-[#1E40AF]' : ''
                 }`}
               >
-                {LANG_META[code].nativeName}
+                {t.navSimulator}
+              </a>
+              {(['about', 'privacy', 'cookies', 'legal', 'contact'] as LegalPageKey[]).map((key) => (
+                <a
+                  key={key}
+                  href={buildPageHref(key)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToPage(key);
+                  }}
+                  className={`hover:text-[#1E40AF] transition-colors ${
+                    activePage === key ? 'font-semibold text-[#1E40AF] underline' : ''
+                  }`}
+                >
+                  {legalT.nav[key]}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => setCookieBannerOpen(true)}
+                className="hover:text-[#1E40AF] transition-colors cursor-pointer"
+              >
+                {legalT.nav.cookieSettings}
               </button>
-            ))}
+            </nav>
+          </div>
+
+          <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[11px] text-[#64748B]">
+              roofsolarcue.bastelar.com · contacto@bastelar.com
+            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              {SUPPORTED_LANGS.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => handleLanguageChange(code)}
+                  className={`hover:text-[#1E40AF] transition-colors cursor-pointer ${
+                    lang === code ? 'font-bold text-[#1E40AF] underline' : ''
+                  }`}
+                >
+                  {LANG_META[code].nativeName}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
+
+      <CookieConsentBanner
+        lang={lang}
+        isOpen={cookieBannerOpen}
+        initialAdvertising={cookieConsent?.advertising ?? false}
+        onClose={handleSaveCookieConsent}
+        onNavigatePage={(p) => navigateToPage(p)}
+      />
     </div>
   );
 }

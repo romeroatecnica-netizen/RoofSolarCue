@@ -1,5 +1,6 @@
 export const CANONICAL_ORIGIN = 'https://roofsolarcue.bastelar.com';
-export const AMAZON_AFFILIATE_TAG = 'bastelar-21';
+export const OPERATOR_DOMAIN = 'bastelar.com';
+export const CONTACT_EMAIL = 'contacto@bastelar.com';
 
 export type SupportedLang =
   | 'en'
@@ -12,6 +13,16 @@ export type SupportedLang =
   | 'ru'
   | 'zh'
   | 'ja';
+
+export type LegalPageKey = 'about' | 'privacy' | 'cookies' | 'legal' | 'contact';
+
+export const LEGAL_PAGE_KEYS: readonly LegalPageKey[] = [
+  'about',
+  'privacy',
+  'cookies',
+  'legal',
+  'contact',
+] as const;
 
 export const SUPPORTED_LANGS: readonly SupportedLang[] = [
   'en',
@@ -42,35 +53,13 @@ export const LANG_META: Record<
   ja: { label: 'JA', nativeName: '日本語', dir: 'ltr' },
 };
 
-export function getCanonicalUrl(lang: SupportedLang): string {
-  if (lang === 'en') {
-    return `${CANONICAL_ORIGIN}/`;
+export function getCanonicalUrl(lang: SupportedLang, page?: LegalPageKey | null): string {
+  const url = new URL(`${CANONICAL_ORIGIN}/`);
+  if (lang !== 'en') {
+    url.searchParams.set('lang', lang);
   }
-  return `${CANONICAL_ORIGIN}/?lang=${lang}`;
-}
-
-/**
- * Forces every Amazon affiliate link onto https://www.amazon.es with tag=bastelar-21,
- * regardless of the active UI language or input URL format.
- */
-export function buildAmazonEsAffiliateUrl(
-  queryOrUrl: string,
-  mode: 'search' | 'url' = 'search'
-): string {
-  if (mode === 'url') {
-    try {
-      const parsed = new URL(queryOrUrl);
-      parsed.protocol = 'https:';
-      parsed.hostname = 'www.amazon.es';
-      parsed.searchParams.set('tag', AMAZON_AFFILIATE_TAG);
-      return parsed.toString();
-    } catch {
-      // Fallback to search URL on amazon.es if malformed
-    }
+  if (page) {
+    url.searchParams.set('page', page);
   }
-
-  const url = new URL('https://www.amazon.es/s');
-  url.searchParams.set('k', queryOrUrl.trim());
-  url.searchParams.set('tag', AMAZON_AFFILIATE_TAG);
   return url.toString();
 }

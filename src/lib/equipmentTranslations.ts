@@ -34,7 +34,6 @@ export interface EquipmentSectionCopy {
   shadeMitigationCallout: string;
   dualMpptCallout: string;
   safetyNote: string;
-  amazonKitCta: string;
 }
 
 export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy> = {
@@ -102,7 +101,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
       'Split orientation / large array: Wire panels into two separate MPPT inputs (e.g. East string on MPPT1, West string on MPPT2) to avoid mismatch losses.',
     safetyNote:
       'Electrical safety: Roof work at height and AC main panel connections must comply with local electrical codes and be inspected or certified by a licensed solar electrician.',
-    amazonKitCta: 'Search meters & mounting tools on Amazon.es',
   },
 
   es: {
@@ -169,7 +167,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
       'Orientación dividida o potencia alta: Reparte los paneles en 2 seguidores MPPT independientes (ej. Este en MPPT1 y Oeste en MPPT2) para no perder rendimiento por desajuste.',
     safetyNote:
       'Seguridad y normativa: Los trabajos en altura en cubierta y la conexión al cuadro eléctrico general deben cumplir el REBT / normativa local y ser certificados por un instalador autorizado.',
-    amazonKitCta: 'Buscar medidores y herramientas en Amazon.es',
   },
 
   fr: {
@@ -236,7 +233,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
       'Double orientation / grande puissance : Répartissez les panneaux sur 2 entrées MPPT indépendantes.',
     safetyNote:
       'Sécurité : Le travail en hauteur et le raccordement tableau doivent respecter la norme NF C 15-100 et être validés par un professionnel.',
-    amazonKitCta: 'Voir compteurs et outils sur Amazon.es',
   },
 
   de: {
@@ -303,7 +299,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
       'Geteilte Ausrichtung / große Anlage: Strings auf 2 getrennte MPPT-Tracker aufteilen.',
     safetyNote:
       'Sicherheit: Arbeiten auf dem Dach und am Zählerschrank müssen nach VDE-Normen durch eine Elektrofachkraft abgenommen werden.',
-    amazonKitCta: 'Messgeräte & Werkzeug auf Amazon.es ansehen',
   },
 
   pt: {
@@ -370,7 +365,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
       'Orientação dupla / potência elevada: Divida os painéis por 2 entradas MPPT independentes.',
     safetyNote:
       'Segurança: Trabalhos em altura e ligação ao quadro elétrico devem ser executados e certificados por técnico habilitado.',
-    amazonKitCta: 'Ver medidores e ferramentas na Amazon.es',
   },
 
   ar: {
@@ -429,7 +423,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
     shadeMitigationCallout: 'ظل جزئي: استخدم محسنات DC أو عاكسات دقيقة لتفادي هبوط إنتاج السلسلة.',
     dualMpptCallout: 'توجيه مزدوج: وزع الألواح على مدخلي MPPT مستقلين.',
     safetyNote: 'السلامة: يجب تنفيذ التوصيلات الكهربائية عبر فني مرخص ووفق اللوائح المحلية.',
-    amazonKitCta: 'تصفح أجهزة القياس والأدوات على Amazon.es',
   },
 
   hi: {
@@ -488,7 +481,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
     shadeMitigationCallout: 'आंशिक छाया: प्रभावित पैनलों पर DC ऑप्टिमाइज़र या माइक्रोइन्वर्टर लगाएं।',
     dualMpptCallout: 'विभाजित दिशा: पैनलों को 2 अलग-अलग MPPT इनपुट में बांटें।',
     safetyNote: 'सुरक्षा: ऊंचाई पर कार्य और मुख्य पैनल कनेक्शन लाइसेंस प्राप्त इलेक्ट्रीशियन द्वारा ही कराएं।',
-    amazonKitCta: 'Amazon.es पर मीटर व टूल देखें',
   },
 
   ru: {
@@ -547,7 +539,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
     shadeMitigationCallout: 'Частичное затенение: используйте оптимизаторы DC или микроинверторы на затененных панелях.',
     dualMpptCallout: 'Разные скаты: разделите панели на 2 независимых MPPT-трекера.',
     safetyNote: 'Безопасность: высотные работы и подключение к электрощиту должен проверять сертифицированный электрик.',
-    amazonKitCta: 'Искать счетчики и инструмент на Amazon.es',
   },
 
   zh: {
@@ -606,7 +597,6 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
     shadeMitigationCallout: '检测到局部遮阴：建议在受遮挡组件加装 DC 优化器或改用微型逆变器，防止热斑与短板效应。',
     dualMpptCallout: '多朝向 / 大容量阵列：请将组件分接至 2 路独立 MPPT 输入（如东向接 MPPT1、西向接 MPPT2）。',
     safetyNote: '安全提示：高空屋面作业及强电并网接入须符合当地电气规范，并由持证电工验收调试。',
-    amazonKitCta: '在 Amazon.es 查看电表与安装工具',
   },
 
   ja: {
@@ -665,6 +655,5 @@ export const EQUIPMENT_TRANSLATIONS: Record<SupportedLang, EquipmentSectionCopy>
     shadeMitigationCallout: '部分的な影を検出：影の影響を受けるパネルにはDCオプティマイザまたはマイクロインバータの採用を推奨します。',
     dualMpptCallout: '複数方位・大容量構成：ストリングを2系統の独立MPPTに分けて接続してください。',
     safetyNote: '安全上の注意：高所作業および分電盤への連系工事は電気工事士等の有資格者が法令に従って実施してください。',
-    amazonKitCta: 'Amazon.esで電力計・工具を探す',
   },
 };

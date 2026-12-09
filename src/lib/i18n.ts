@@ -2,9 +2,12 @@ import {
   CANONICAL_ORIGIN,
   getCanonicalUrl,
   LANG_META,
+  LEGAL_PAGE_KEYS,
+  LegalPageKey,
   SUPPORTED_LANGS,
   SupportedLang,
 } from '../config/site';
+import { LEGAL_TRANSLATIONS } from './legalTranslations';
 import { TranslationBundle } from './i18nTypes';
 import { TRANSLATIONS_PART1 } from './translationsPart1';
 import { TRANSLATIONS_PART2 } from './translationsPart2';
@@ -20,6 +23,17 @@ const LANG_STORAGE_KEY = 'roofsolarcue_lang_v1';
 
 export function isSupportedLang(value: string | null | undefined): value is SupportedLang {
   return Boolean(value && (SUPPORTED_LANGS as readonly string[]).includes(value));
+}
+
+export function isLegalPageKey(value: string | null | undefined): value is LegalPageKey {
+  return Boolean(value && (LEGAL_PAGE_KEYS as readonly string[]).includes(value));
+}
+
+export function detectInitialPage(): LegalPageKey | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const rawPage = params.get('page')?.toLowerCase();
+  return isLegalPageKey(rawPage) ? rawPage : null;
 }
 
 export function detectInitialLanguage(): SupportedLang {
@@ -61,7 +75,7 @@ export function persistLanguagePreference(lang: SupportedLang): void {
   }
 }
 
-export function syncUrlLanguageParam(lang: SupportedLang): void {
+export function syncBrowserUrlParams(lang: SupportedLang, page: LegalPageKey | null): void {
   if (typeof window === 'undefined') return;
   const url = new URL(window.location.href);
   if (lang === 'en') {
@@ -69,19 +83,49 @@ export function syncUrlLanguageParam(lang: SupportedLang): void {
   } else {
     url.searchParams.set('lang', lang);
   }
+  if (page) {
+    url.searchParams.set('page', page);
+    url.hash = '';
+  } else {
+    url.searchParams.delete('page');
+  }
   window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
 }
 
-export function syncSeoAndDocumentMeta(lang: SupportedLang): void {
+export function syncSeoAndDocumentMeta(
+  lang: SupportedLang,
+  page: LegalPageKey | null = null
+): void {
   if (typeof document === 'undefined') return;
 
   const t = TRANSLATIONS[lang];
+  const legalT = LEGAL_TRANSLATIONS[lang];
   const meta = LANG_META[lang];
-  const canonicalHref = getCanonicalUrl(lang);
+  const canonicalHref = getCanonicalUrl(lang, page);
+
+  let pageTitle = t.seoTitle;
+  let pageDesc = t.seoDescription;
+
+  if (page === 'about') {
+    pageTitle = `${legalT.aboutPage.title} | RoofSolarCue`;
+    pageDesc = legalT.aboutPage.subtitle;
+  } else if (page === 'privacy') {
+    pageTitle = `${legalT.privacyPage.title} | RoofSolarCue`;
+    pageDesc = legalT.privacyPage.subtitle;
+  } else if (page === 'cookies') {
+    pageTitle = `${legalT.cookiesPage.title} | RoofSolarCue`;
+    pageDesc = legalT.cookiesPage.subtitle;
+  } else if (page === 'legal') {
+    pageTitle = `${legalT.legalPage.title} | RoofSolarCue`;
+    pageDesc = legalT.legalPage.subtitle;
+  } else if (page === 'contact') {
+    pageTitle = `${legalT.contactPage.title} | RoofSolarCue`;
+    pageDesc = legalT.contactPage.subtitle;
+  }
 
   document.documentElement.lang = lang;
   document.documentElement.dir = meta.dir;
-  document.title = t.seoTitle;
+  document.title = pageTitle;
 
   const setMetaContent = (selector: string, content: string) => {
     const el = document.querySelector(selector);
@@ -90,12 +134,12 @@ export function syncSeoAndDocumentMeta(lang: SupportedLang): void {
     }
   };
 
-  setMetaContent('meta[name="description"]', t.seoDescription);
+  setMetaContent('meta[name="description"]', pageDesc);
   setMetaContent('meta[property="og:url"]', canonicalHref);
-  setMetaContent('meta[property="og:title"]', t.seoTitle);
-  setMetaContent('meta[property="og:description"]', t.seoDescription);
-  setMetaContent('meta[name="twitter:title"]', t.seoTitle);
-  setMetaContent('meta[name="twitter:description"]', t.seoDescription);
+  setMetaContent('meta[property="og:title"]', pageTitle);
+  setMetaContent('meta[property="og:description"]', pageDesc);
+  setMetaContent('meta[name="twitter:title"]', pageTitle);
+  setMetaContent('meta[name="twitter:description"]', pageDesc);
 
   const canonicalEl = document.querySelector('link[rel="canonical"]');
   if (canonicalEl) {
@@ -110,7 +154,7 @@ export function syncSeoAndDocumentMeta(lang: SupportedLang): void {
   for (const code of SUPPORTED_LANGS) {
     const altEl = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
     if (altEl) {
-      altEl.setAttribute('href', getCanonicalUrl(code));
+      altEl.setAttribute('href', getCanonicalUrl(code, page));
     }
   }
 
