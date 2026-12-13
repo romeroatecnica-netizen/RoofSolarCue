@@ -123,7 +123,7 @@ const EN_LEGAL: LegalContentCopy = {
   },
   privacyPage: {
     title: 'Privacy Policy',
-    subtitle: 'How RoofSolarCue (roofsolarcue.bastelar.com) handles local browser data and advertising partners.',
+    subtitle: 'How RoofSolarCue (bastelar.com/g/roofsolarcue/) handles local browser data and advertising partners.',
     sections: [
       {
         heading: '1. Data Controller & Zero-Backend Architecture',
@@ -141,7 +141,7 @@ const EN_LEGAL: LegalContentCopy = {
     adsenseHeading: '3. Google AdSense & Third-Party Advertising Cookies',
     adsenseParagraphs: [
       'This website uses Google AdSense to display advertisements. Third-party vendors, including Google, use cookies (such as the DoubleClick cookie) to serve ads based on a user’s prior visits to this website or other websites on the Internet.',
-      'Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to roofsolarcue.bastelar.com and/or other sites across the web. In the European Economic Area (EEA) and the UK, ad personalization depends on your explicit consent via our GDPR / TCF v2.2 consent banner.',
+      'Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to bastelar.com/g/roofsolarcue/ and/or other sites across the web. In the European Economic Area (EEA) and the UK, ad personalization depends on your explicit consent via our GDPR / TCF v2.2 consent banner.',
       'You may opt out of personalized advertising at any time by visiting Google Ads Settings or the Digital Advertising Alliance opt-out portal:',
     ],
     adsSettingsLabel: 'Manage Google Ads Settings (adssettings.google.com)',
@@ -151,7 +151,7 @@ const EN_LEGAL: LegalContentCopy = {
     title: 'Cookie Policy & Consent Management',
     subtitle: 'Detailed breakdown of local storage keys and third-party advertising cookies (EU/Spain GDPR & IAB TCF v2.2).',
     intro:
-      'In compliance with Spanish Law 34/2002 (LSSI-CE), the EU ePrivacy Directive, and the GDPR, this page details every storage mechanism used on roofsolarcue.bastelar.com. You can update or withdraw your consent at any time using the button below.',
+      'In compliance with Spanish Law 34/2002 (LSSI-CE), the EU ePrivacy Directive, and the GDPR, this page details every storage mechanism used on bastelar.com/g/roofsolarcue/. You can update or withdraw your consent at any time using the button below.',
     tableHeaders: ['Identifier / Provider', 'Category', 'Purpose', 'Duration'],
     rows: [
       [
@@ -183,7 +183,7 @@ const EN_LEGAL: LegalContentCopy = {
       ['Brand & Service', 'RoofSolarCue — Bastelar Digital (bastelar.com)'],
       ['Location', 'Madrid, Spain (European Union)'],
       ['Contact Email', 'contacto@bastelar.com'],
-      ['Canonical Domain', 'https://roofsolarcue.bastelar.com'],
+      ['Canonical Domain', 'https://bastelar.com/g/roofsolarcue/'],
       ['Activity', 'Online technical engineering simulators and educational calculators'],
     ],
     sections: [
@@ -274,7 +274,7 @@ const ES_LEGAL: LegalContentCopy = {
   },
   privacyPage: {
     title: 'Política de Privacidad',
-    subtitle: 'Tratamiento de datos locales y cláusula específica sobre publicidad de Google AdSense en roofsolarcue.bastelar.com.',
+    subtitle: 'Tratamiento de datos locales y cláusula específica sobre publicidad de Google AdSense en bastelar.com/g/roofsolarcue/.',
     sections: [
       {
         heading: '1. Responsable del Tratamiento y Arquitectura Local',
@@ -292,7 +292,7 @@ const ES_LEGAL: LegalContentCopy = {
     adsenseHeading: '3. Cláusula Específica de Google AdSense y Cookies de Terceros',
     adsenseParagraphs: [
       'Este sitio utiliza Google AdSense para mostrar espacios publicitarios. Terceros proveedores, incluido Google, utilizan cookies (como la cookie de DoubleClick) para mostrar anuncios basados en visitas anteriores del usuario a este sitio web o a otros sitios web en Internet.',
-      'El uso de cookies publicitarias por parte de Google permite a Google y a sus socios mostrar anuncios basados en las visitas realizadas a roofsolarcue.bastelar.com y/o a otros sitios de Internet. En el Espacio Económico Europeo y España, la personalización de anuncios depende exclusivamente de tu consentimiento previo en el banner RGPD / TCF v2.2.',
+      'El uso de cookies publicitarias por parte de Google permite a Google y a sus socios mostrar anuncios basados en las visitas realizadas a bastelar.com/g/roofsolarcue/ y/o a otros sitios de Internet. En el Espacio Económico Europeo y España, la personalización de anuncios depende exclusivamente de tu consentimiento previo en el banner RGPD / TCF v2.2.',
       'Los usuarios pueden inhabilitar la publicidad personalizada en cualquier momento accediendo a Configuración de anuncios de Google o al portal de exclusión AboutAds:',
     ],
     adsSettingsLabel: 'Inhabilitar publicidad personalizada en Google (adssettings.google.com)',
@@ -302,7 +302,7 @@ const ES_LEGAL: LegalContentCopy = {
     title: 'Política de Cookies',
     subtitle: 'Detalle de almacenamiento local y cookies publicitarias conforme a la LSSI-CE, RGPD y marco IAB TCF v2.2.',
     intro:
-      'En cumplimiento del artículo 22.2 de la Ley 34/2002 (LSSI-CE) y del Reglamento General de Protección de Datos (RGPD), detallamos a continuación las tecnologías de almacenamiento utilizadas en roofsolarcue.bastelar.com. Puedes modificar o revocar tu consentimiento en cualquier momento.',
+      'En cumplimiento del artículo 22.2 de la Ley 34/2002 (LSSI-CE) y del Reglamento General de Protección de Datos (RGPD), detallamos a continuación las tecnologías de almacenamiento utilizadas en bastelar.com/g/roofsolarcue/. Puedes modificar o revocar tu consentimiento en cualquier momento.',
     tableHeaders: ['Identificador / Proveedor', 'Categoría', 'Finalidad', 'Duración'],
     rows: [
       [
@@ -328,13 +328,13 @@ const ES_LEGAL: LegalContentCopy = {
   },
   legalPage: {
     title: 'Aviso Legal e Identidad del Responsable',
-    subtitle: 'Información general en cumplimiento de la Ley 34/2002 (LSSI-CE) y condiciones de uso de roofsolarcue.bastelar.com.',
+    subtitle: 'Información general en cumplimiento de la Ley 34/2002 (LSSI-CE) y condiciones de uso de bastelar.com/g/roofsolarcue/.',
     identityTitle: 'Identidad del Titular y Responsable',
     identityRows: [
       ['Titular / Proyecto', 'Bastelar Digital — RoofSolarCue (bastelar.com)'],
       ['Domicilio / Ciudad', 'Madrid, España (Unión Europea)'],
       ['Correo electrónico de contacto', 'contacto@bastelar.com'],
-      ['Dominio canónico', 'https://roofsolarcue.bastelar.com'],
+      ['Dominio canónico', 'https://bastelar.com/g/roofsolarcue/'],
       ['Actividad', 'Desarrollo de simuladores técnicos web y guías informativas de eficiencia energética'],
     ],
     sections: [

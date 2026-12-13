@@ -157,7 +157,7 @@ export default function App() {
     if (lang !== 'en') params.set('lang', lang);
     if (page) params.set('page', page);
     const qs = params.toString();
-    return qs ? `/?${qs}` : '/';
+    return qs ? `./?${qs}` : './';
   };
 
   const handleSaveCookieConsent = (advertising: boolean) => {
@@ -817,7 +817,7 @@ export default function App() {
 
           <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
             <span className="text-[11px] text-[#64748B]">
-              roofsolarcue.bastelar.com · contacto@bastelar.com
+              bastelar.com/g/roofsolarcue/ · contacto@bastelar.com
             </span>
             <div className="flex flex-wrap items-center gap-3">
               {SUPPORTED_LANGS.map((code) => (

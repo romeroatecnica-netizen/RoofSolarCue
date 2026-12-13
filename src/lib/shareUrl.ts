@@ -1,4 +1,4 @@
-import { SupportedLang } from '../config/site';
+import { CANONICAL_ORIGIN, SupportedLang } from '../config/site';
 import {
   clampInputs,
   formatCurrency,
@@ -111,7 +111,7 @@ export function buildShareablePageUrl(
   const hash = encodeScenarioToHash(inputs, label);
   if (typeof window === 'undefined') {
     const qs = lang === 'en' ? '' : `?lang=${lang}`;
-    return `https://roofsolarcue.bastelar.com/${qs}${hash}`;
+    return `${CANONICAL_ORIGIN}/${qs}${hash}`;
   }
   const url = new URL(window.location.href);
   url.hash = hash;

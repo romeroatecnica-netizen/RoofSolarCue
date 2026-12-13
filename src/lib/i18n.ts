@@ -166,8 +166,10 @@ export function syncSeoAndDocumentMeta(
       '@graph': [
         {
           '@type': 'WebApplication',
+          '@id': `${canonicalHref}#webapp`,
           name: t.seoTitle,
           url: canonicalHref,
+          mainEntityOfPage: canonicalHref,
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'All',
           inLanguage: lang,

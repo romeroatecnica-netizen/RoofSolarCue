@@ -1,4 +1,4 @@
-export const CANONICAL_ORIGIN = 'https://roofsolarcue.bastelar.com';
+export const CANONICAL_ORIGIN = 'https://bastelar.com/g/roofsolarcue';
 export const OPERATOR_DOMAIN = 'bastelar.com';
 export const CONTACT_EMAIL = 'contacto@bastelar.com';
 
