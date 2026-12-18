@@ -1,15 +1,47 @@
-import React, { useState } from 'react';
-import { SlidersHorizontal, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import { HAS_NON_ESSENTIAL_COOKIES } from '../config/seo';
 import { LegalPageKey, SupportedLang } from '../config/site';
 import { LEGAL_TRANSLATIONS } from '../lib/legalTranslations';
 
 export interface ConsentState {
   essential: true;
-  advertising: boolean;
+  analytics: boolean;
   decidedAt: string;
 }
 
-const CONSENT_KEY = 'roofsolarcue_gdpr_consent_v1';
+const CONSENT_KEY = 'roofsolarcue_privacy_consent_v1';
+
+interface WindowWithCmp extends Window {
+  googlefc?: unknown;
+  __tcfapi?: unknown;
+}
+
+export function hasExternalCmp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const win = window as WindowWithCmp;
+  return Boolean(win.googlefc || win.__tcfapi);
+}
+
+const KNOWN_TRACKING_COOKIE_RE = /(?:^|;\s*)(?:_ga|_gid|_gat|_pk_id|_fbp|__utm[a-z])=/i;
+const KNOWN_TRACKING_SCRIPT_RE =
+  /(?:googletagmanager\.com\/gtag|google-analytics\.com|matomo\.js|plausible\.io\/js)/i;
+
+export function hasActiveNonTechnicalTracking(): boolean {
+  if (HAS_NON_ESSENTIAL_COOKIES) return true;
+  if (typeof document === 'undefined') return false;
+  if (document.cookie && KNOWN_TRACKING_COOKIE_RE.test(document.cookie)) {
+    return true;
+  }
+  const scripts = document.querySelectorAll('script[src]');
+  for (let i = 0; i < scripts.length; i++) {
+    const src = scripts[i].getAttribute('src') || '';
+    if (KNOWN_TRACKING_SCRIPT_RE.test(src)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 export function loadCookieConsent(): ConsentState | null {
   if (typeof window === 'undefined') return null;
@@ -17,10 +49,10 @@ export function loadCookieConsent(): ConsentState | null {
     const raw = window.localStorage.getItem(CONSENT_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<ConsentState>;
-    if (typeof parsed.advertising !== 'boolean') return null;
+    if (typeof parsed.analytics !== 'boolean') return null;
     return {
       essential: true,
-      advertising: parsed.advertising,
+      analytics: parsed.analytics,
       decidedAt: String(parsed.decidedAt || new Date().toISOString()),
     };
   } catch {
@@ -28,10 +60,10 @@ export function loadCookieConsent(): ConsentState | null {
   }
 }
 
-export function saveCookieConsent(advertising: boolean): ConsentState {
+export function saveCookieConsent(analytics: boolean): ConsentState {
   const state: ConsentState = {
     essential: true,
-    advertising,
+    analytics,
     decidedAt: new Date().toISOString(),
   };
   if (typeof window !== 'undefined') {
@@ -47,23 +79,43 @@ export function saveCookieConsent(advertising: boolean): ConsentState {
 interface CookieConsentBannerProps {
   lang: SupportedLang;
   isOpen: boolean;
-  initialAdvertising: boolean;
-  onClose: (advertising: boolean) => void;
+  initialAnalytics: boolean;
+  onAutoOpen: () => void;
+  onClose: (analytics: boolean) => void;
   onNavigatePage: (page: LegalPageKey) => void;
 }
 
 export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
   lang,
   isOpen,
-  initialAdvertising,
+  initialAnalytics,
+  onAutoOpen,
   onClose,
   onNavigatePage,
 }) => {
   const [showDetails, setShowDetails] = useState(false);
-  const [adsAllowed, setAdsAllowed] = useState(initialAdvertising);
+  const [analyticsAllowed, setAnalyticsAllowed] = useState(initialAnalytics);
   const copy = LEGAL_TRANSLATIONS[lang].banner;
 
-  if (!isOpen) return null;
+  // Conditional evaluation after a brief delay (1300 ms):
+  // - Yield if an external CMP (googlefc / __tcfapi) is detected.
+  // - Stay hidden when no analytics or non-technical cookies/scripts are active.
+  // - Only open automatically when non-technical tracking is active and no choice is saved yet.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (hasExternalCmp()) return;
+      if (!hasActiveNonTechnicalTracking()) return;
+      if (loadCookieConsent() !== null) return;
+      onAutoOpen();
+    }, 1300);
+    return () => window.clearTimeout(timer);
+  }, [onAutoOpen]);
+
+  useEffect(() => {
+    setAnalyticsAllowed(initialAnalytics);
+  }, [initialAnalytics]);
+
+  if (!isOpen || hasExternalCmp()) return null;
 
   return (
     <div
@@ -91,7 +143,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
                 {copy.policyLinkLabel}
               </button>
             </p>
-            <p className="text-[11px] text-[#64748B]">{copy.tcfNote}</p>
+            <p className="text-[11px] text-[#64748B]">{copy.privacyNote}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -136,24 +188,29 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
 
             <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="consent-ads-toggle" className="text-xs font-bold text-[#0F172A] cursor-pointer">
-                  {copy.adsLabel}
+                <label
+                  htmlFor="consent-analytics-toggle"
+                  className="text-xs font-bold text-[#0F172A] cursor-pointer"
+                >
+                  {copy.optionalLabel}
                 </label>
                 <input
-                  id="consent-ads-toggle"
+                  id="consent-analytics-toggle"
                   type="checkbox"
-                  checked={adsAllowed}
-                  onChange={(e) => setAdsAllowed(e.target.checked)}
+                  checked={analyticsAllowed}
+                  onChange={(e) => setAnalyticsAllowed(e.target.checked)}
                   className="accent-[#1E40AF] w-4 h-4 cursor-pointer"
                 />
               </div>
-              <p className="text-[11px] text-[#475569] mt-1 leading-relaxed">{copy.adsDesc}</p>
+              <p className="text-[11px] text-[#475569] mt-1 leading-relaxed">
+                {copy.optionalDesc}
+              </p>
             </div>
 
             <div className="md:col-span-2 flex justify-end">
               <button
                 type="button"
-                onClick={() => onClose(adsAllowed)}
+                onClick={() => onClose(analyticsAllowed)}
                 className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#059669] hover:bg-[#047857] transition-colors cursor-pointer"
               >
                 {copy.savePreferences}

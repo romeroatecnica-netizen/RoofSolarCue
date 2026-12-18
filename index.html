@@ -6,26 +6,23 @@
     <title>RoofSolarCue — Solar Self-Consumption, Battery &amp; ROI Payback Simulator</title>
     <meta
       name="description"
-      content="Calculate residential solar self-consumption, battery storage savings, surplus net-metering compensation, and ROI payback years by roof tilt, orientation, and shading. Share scenarios via WhatsApp."
+      content="Simulate residential solar self-consumption, battery storage savings, surplus net-metering compensation, and ROI payback years by roof tilt, orientation, and shading. Share scenarios via WhatsApp."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4319665628083464"
-      crossorigin="anonymous"
-    ></script>
+    <meta name="theme-color" content="#1E40AF" />
+
     <link rel="canonical" href="https://bastelar.com/g/roofsolarcue/" />
     <link rel="alternate" hreflang="x-default" href="https://bastelar.com/g/roofsolarcue/" />
     <link rel="alternate" hreflang="en" href="https://bastelar.com/g/roofsolarcue/" />
-    <link rel="alternate" hreflang="es" href="https://bastelar.com/g/roofsolarcue/?lang=es" />
-    <link rel="alternate" hreflang="fr" href="https://bastelar.com/g/roofsolarcue/?lang=fr" />
-    <link rel="alternate" hreflang="de" href="https://bastelar.com/g/roofsolarcue/?lang=de" />
-    <link rel="alternate" hreflang="pt" href="https://bastelar.com/g/roofsolarcue/?lang=pt" />
-    <link rel="alternate" hreflang="ar" href="https://bastelar.com/g/roofsolarcue/?lang=ar" />
-    <link rel="alternate" hreflang="hi" href="https://bastelar.com/g/roofsolarcue/?lang=hi" />
-    <link rel="alternate" hreflang="ru" href="https://bastelar.com/g/roofsolarcue/?lang=ru" />
-    <link rel="alternate" hreflang="zh" href="https://bastelar.com/g/roofsolarcue/?lang=zh" />
-    <link rel="alternate" hreflang="ja" href="https://bastelar.com/g/roofsolarcue/?lang=ja" />
+    <link rel="alternate" hreflang="es" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="fr" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="de" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="pt" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="ar" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="hi" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="ru" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="zh" href="https://bastelar.com/g/roofsolarcue/" />
+    <link rel="alternate" hreflang="ja" href="https://bastelar.com/g/roofsolarcue/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RoofSolarCue" />
@@ -61,14 +58,23 @@
         "@graph": [
           {
             "@type": "WebApplication",
-            "@id": "https://bastelar.com/g/roofsolarcue/#webapp",
+            "@id": "https://bastelar.com/g/roofsolarcue/#app",
             "name": "RoofSolarCue — Solar Self-Consumption, Battery & ROI Payback Simulator",
             "url": "https://bastelar.com/g/roofsolarcue/",
-            "mainEntityOfPage": "https://bastelar.com/g/roofsolarcue/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://bastelar.com/g/roofsolarcue/"
+            },
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "All",
             "inLanguage": "en",
+            "isAccessibleForFree": true,
             "description": "100% client-side solar self-consumption, battery storage, surplus net-metering, and ROI payback simulator adjusting roof tilt, orientation, shading, and tariff inputs.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Bastelar Digital",
+              "url": "https://bastelar.com/"
+            },
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -81,7 +87,24 @@
   </head>
   <body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#1E40AF]/15 selection:text-[#1E40AF]">
     <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
+    <noscript>
+      <div class="max-w-3xl mx-auto px-6 py-12 text-[#0F172A] bg-white border border-[#E2E8F0] rounded-xl my-8">
+        <h1 class="text-2xl font-bold">RoofSolarCue — Solar Self-Consumption, Battery &amp; ROI Payback Simulator</h1>
+        <p class="mt-3 text-sm text-[#475569] leading-relaxed">
+          RoofSolarCue is an interactive residential photovoltaic self-consumption, battery storage, and payback
+          simulator that runs entirely inside your browser without backend servers or external accounts. Enable
+          JavaScript to adjust monthly consumption, array size, battery capacity, roof tilt, orientation, partial
+          shading, and tariff rates.
+        </p>
+        <p class="mt-4 text-sm text-[#475569]">
+          <a href="https://bastelar.com/" class="text-[#1E40AF] underline">All tools · bastelar.com</a>
+          &middot;
+          <a href="https://bastelar.com/privacy/" class="text-[#1E40AF] underline">Privacy Policy</a>
+          &middot;
+          <a href="mailto:contacto@bastelar.com" class="text-[#1E40AF] underline">contacto@bastelar.com</a>
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

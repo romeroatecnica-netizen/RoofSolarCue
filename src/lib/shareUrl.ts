@@ -1,4 +1,5 @@
-import { CANONICAL_ORIGIN, SupportedLang } from '../config/site';
+import { CANONICAL_URL } from '../config/seo';
+import { SupportedLang } from '../config/site';
 import {
   clampInputs,
   formatCurrency,
@@ -105,21 +106,20 @@ export function decodeScenarioFromHash(
 
 export function buildShareablePageUrl(
   inputs: SolarInputs,
-  lang: SupportedLang,
+  _lang: SupportedLang,
   label?: string
 ): string {
   const hash = encodeScenarioToHash(inputs, label);
   if (typeof window === 'undefined') {
-    const qs = lang === 'en' ? '' : `?lang=${lang}`;
-    return `${CANONICAL_ORIGIN}/${qs}${hash}`;
+    return `${CANONICAL_URL}${hash}`;
   }
   const url = new URL(window.location.href);
-  url.hash = hash;
-  if (lang === 'en') {
-    url.searchParams.delete('lang');
-  } else {
-    url.searchParams.set('lang', lang);
+  if (url.hostname === 'bastelar.com' || url.hostname.endsWith('.bastelar.com')) {
+    return `${CANONICAL_URL}${hash}`;
   }
+  url.searchParams.delete('lang');
+  url.searchParams.delete('page');
+  url.hash = hash;
   return url.toString();
 }
 

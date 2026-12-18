@@ -1,6 +1,15 @@
-export const CANONICAL_ORIGIN = 'https://bastelar.com/g/roofsolarcue';
-export const OPERATOR_DOMAIN = 'bastelar.com';
-export const CONTACT_EMAIL = 'contacto@bastelar.com';
+export {
+  CANONICAL_URL,
+  CONTACT_EMAIL,
+  getCanonicalUrl,
+  HAS_NON_ESSENTIAL_COOKIES,
+  OPERATOR_DOMAIN,
+  PARENT_SITE_URL,
+  PRIVACY_POLICY_URL,
+  RELATED_TOOLS,
+  SITEMAP_URL,
+} from './seo';
+export type { RelatedTool } from './seo';
 
 export type SupportedLang =
   | 'en'
@@ -52,14 +61,3 @@ export const LANG_META: Record<
   zh: { label: 'ZH', nativeName: '中文', dir: 'ltr' },
   ja: { label: 'JA', nativeName: '日本語', dir: 'ltr' },
 };
-
-export function getCanonicalUrl(lang: SupportedLang, page?: LegalPageKey | null): string {
-  const url = new URL(`${CANONICAL_ORIGIN}/`);
-  if (lang !== 'en') {
-    url.searchParams.set('lang', lang);
-  }
-  if (page) {
-    url.searchParams.set('page', page);
-  }
-  return url.toString();
-}

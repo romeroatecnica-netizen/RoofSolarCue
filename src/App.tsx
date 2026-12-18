@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   Check,
   Copy,
   Globe,
@@ -16,9 +17,17 @@ import { EditorialSeoSection } from './components/EditorialSeoSection';
 import { EquipmentSpecsAndGuide } from './components/EquipmentSpecsAndGuide';
 import { LegalPageView } from './components/LegalPageView';
 import { PaybackChartSvg } from './components/PaybackChartSvg';
+import { RelatedToolsSection } from './components/RelatedToolsSection';
 import { RoofSolarCueSvg } from './components/RoofSolarCueSvg';
 import { SavedScenariosPanel } from './components/SavedScenariosPanel';
 import { SimulatorControls } from './components/SimulatorControls';
+import {
+  CANONICAL_URL,
+  CONTACT_EMAIL,
+  HAS_NON_ESSENTIAL_COOKIES,
+  PARENT_SITE_URL,
+  PRIVACY_POLICY_URL,
+} from './config/seo';
 import {
   LANG_META,
   LegalPageKey,
@@ -63,9 +72,7 @@ export default function App() {
   const [loadedFromShare, setLoadedFromShare] = useState<boolean>(false);
   const [sharedLabel, setSharedLabel] = useState<string | undefined>(undefined);
   const [cookieConsent, setCookieConsent] = useState(() => loadCookieConsent());
-  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(
-    () => loadCookieConsent() === null
-  );
+  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(false);
 
   const [inputs, setInputs] = useState<SolarInputs>(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
@@ -103,9 +110,9 @@ export default function App() {
         setSharedLabel(decoded.label);
       }
     };
-    const handlePopState = () => {
-      setActivePage(detectInitialPage());
-      setLang(detectInitialLanguage());
+    const handlePopState = (event: PopStateEvent) => {
+      const statePage = (event.state as { page?: LegalPageKey | null } | null)?.page;
+      setActivePage(statePage !== undefined ? statePage : detectInitialPage());
     };
     window.addEventListener('hashchange', handleHashChange);
     window.addEventListener('popstate', handlePopState);
@@ -142,7 +149,7 @@ export default function App() {
 
   const navigateToPage = (page: LegalPageKey | null, sectionId?: string) => {
     setActivePage(page);
-    syncBrowserUrlParams(lang, page);
+    syncBrowserUrlParams(lang, page, true);
     if (page !== null) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (sectionId) {
@@ -152,16 +159,12 @@ export default function App() {
     }
   };
 
-  const buildPageHref = (page: LegalPageKey | null): string => {
-    const params = new URLSearchParams();
-    if (lang !== 'en') params.set('lang', lang);
-    if (page) params.set('page', page);
-    const qs = params.toString();
-    return qs ? `./?${qs}` : './';
-  };
+  const handleAutoOpenCookieBanner = useCallback(() => {
+    setCookieBannerOpen(true);
+  }, []);
 
-  const handleSaveCookieConsent = (advertising: boolean) => {
-    const saved = saveCookieConsent(advertising);
+  const handleSaveCookieConsent = (analytics: boolean) => {
+    const saved = saveCookieConsent(analytics);
     setCookieConsent(saved);
     setCookieBannerOpen(false);
   };
@@ -255,23 +258,36 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
-      {/* Top Bar Contract: Zone 1 Wordmark — Zone 2 5 Nav Links — Zone 3 Primary Action */}
+      {/* Top Bar: Parent Catalog Link + Wordmark — Nav Links — Primary Action */}
       <header className="no-print bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-          <a
-            href={buildPageHref(null)}
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToPage(null, 'simulator');
-            }}
-            className="font-display text-lg font-extrabold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0"
-          >
-            RoofSolarCue
-          </a>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
+            <a
+              href={PARENT_SITE_URL}
+              title={legalT.nav.backToCatalog}
+              aria-label={legalT.nav.backToCatalog}
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden xl:inline">{legalT.nav.backToCatalog}</span>
+              <span className="xl:hidden">{legalT.nav.catalogShort}</span>
+            </a>
+            <span className="h-4 w-px bg-[#E2E8F0] shrink-0" aria-hidden="true" />
+            <a
+              href={CANONICAL_URL}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage(null, 'simulator');
+              }}
+              className="font-display text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0"
+            >
+              RoofSolarCue
+            </a>
+          </div>
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]"
+            className="hidden lg:flex items-center gap-5 text-sm font-medium text-[#475569]"
           >
             <a
               href="#simulator"
@@ -381,6 +397,7 @@ export default function App() {
           <LegalPageView
             page={activePage}
             lang={lang}
+            canManageCookies={HAS_NON_ESSENTIAL_COOKIES}
             onBackToSimulator={() => navigateToPage(null)}
             onOpenCookieSettings={() => setCookieBannerOpen(true)}
             onNavigatePage={(p) => navigateToPage(p)}
@@ -767,6 +784,9 @@ export default function App() {
 
         {/* Editorial SEO Guide, Interactive FAQ & Transparent Disclaimer */}
         <EditorialSeoSection t={t} lang={lang} />
+
+        {/* Related Tools & Parent Catalog Link */}
+        <RelatedToolsSection lang={lang} />
           </>
         )}
       </main>
@@ -776,48 +796,62 @@ export default function App() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="font-semibold text-[#0F172A]">{t.footerCopyright}</p>
 
-            {/* Single-click Legal & Trust Links visible on every view */}
+            {/* Single-click Legal & Trust Links visible in initial DOM on every view */}
             <nav aria-label="Legal & Trust Links" className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <a
-                href={buildPageHref(null)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToPage(null);
-                }}
-                className={`hover:text-[#1E40AF] transition-colors ${
+                href={PARENT_SITE_URL}
+                className="font-medium text-[#0F172A] hover:text-[#1E40AF] transition-colors"
+              >
+                bastelar.com
+              </a>
+              <button
+                type="button"
+                onClick={() => navigateToPage(null)}
+                className={`hover:text-[#1E40AF] transition-colors cursor-pointer ${
                   activePage === null ? 'font-semibold text-[#1E40AF]' : ''
                 }`}
               >
                 {t.navSimulator}
+              </button>
+              <a
+                href={PRIVACY_POLICY_URL}
+                className="hover:text-[#1E40AF] transition-colors"
+              >
+                {legalT.nav.privacy}
               </a>
-              {(['about', 'privacy', 'cookies', 'legal', 'contact'] as LegalPageKey[]).map((key) => (
-                <a
+              {(['about', 'cookies', 'legal', 'contact'] as LegalPageKey[]).map((key) => (
+                <button
                   key={key}
-                  href={buildPageHref(key)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateToPage(key);
-                  }}
-                  className={`hover:text-[#1E40AF] transition-colors ${
+                  type="button"
+                  onClick={() => navigateToPage(key)}
+                  className={`hover:text-[#1E40AF] transition-colors cursor-pointer ${
                     activePage === key ? 'font-semibold text-[#1E40AF] underline' : ''
                   }`}
                 >
                   {legalT.nav[key]}
-                </a>
+                </button>
               ))}
-              <button
-                type="button"
-                onClick={() => setCookieBannerOpen(true)}
-                className="hover:text-[#1E40AF] transition-colors cursor-pointer"
-              >
-                {legalT.nav.cookieSettings}
-              </button>
+              {HAS_NON_ESSENTIAL_COOKIES && (
+                <button
+                  type="button"
+                  onClick={() => setCookieBannerOpen(true)}
+                  className="hover:text-[#1E40AF] transition-colors cursor-pointer"
+                >
+                  {legalT.nav.cookieSettings}
+                </button>
+              )}
             </nav>
           </div>
 
           <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[11px] text-[#64748B]">
-              bastelar.com/g/roofsolarcue/ · contacto@bastelar.com
+            <span className="text-[11px] text-[#64748B] flex flex-wrap items-center gap-1.5">
+              <a href={CANONICAL_URL} className="hover:text-[#1E40AF] hover:underline">
+                bastelar.com/g/roofsolarcue/
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#1E40AF] hover:underline">
+                {CONTACT_EMAIL}
+              </a>
             </span>
             <div className="flex flex-wrap items-center gap-3">
               {SUPPORTED_LANGS.map((code) => (
@@ -840,7 +874,8 @@ export default function App() {
       <CookieConsentBanner
         lang={lang}
         isOpen={cookieBannerOpen}
-        initialAdvertising={cookieConsent?.advertising ?? false}
+        initialAnalytics={cookieConsent?.analytics ?? false}
+        onAutoOpen={handleAutoOpenCookieBanner}
         onClose={handleSaveCookieConsent}
         onNavigatePage={(p) => navigateToPage(p)}
       />

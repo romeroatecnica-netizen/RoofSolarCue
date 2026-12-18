@@ -1,14 +1,13 @@
+import { CANONICAL_URL, getCanonicalUrl, PARENT_SITE_URL } from '../config/seo';
 import {
-  CANONICAL_ORIGIN,
-  getCanonicalUrl,
   LANG_META,
   LEGAL_PAGE_KEYS,
   LegalPageKey,
   SUPPORTED_LANGS,
   SupportedLang,
 } from '../config/site';
-import { LEGAL_TRANSLATIONS } from './legalTranslations';
 import { TranslationBundle } from './i18nTypes';
+import { LEGAL_TRANSLATIONS } from './legalTranslations';
 import { TRANSLATIONS_PART1 } from './translationsPart1';
 import { TRANSLATIONS_PART2 } from './translationsPart2';
 
@@ -75,21 +74,28 @@ export function persistLanguagePreference(lang: SupportedLang): void {
   }
 }
 
-export function syncBrowserUrlParams(lang: SupportedLang, page: LegalPageKey | null): void {
+/**
+ * Keeps the browser URL clean without injecting ?lang= or ?page= query parameters.
+ * Preserves the #c= scenario fragment on the main simulator view and clears it on legal views.
+ */
+export function syncBrowserUrlParams(
+  _lang: SupportedLang,
+  page: LegalPageKey | null,
+  push = false
+): void {
   if (typeof window === 'undefined') return;
   const url = new URL(window.location.href);
-  if (lang === 'en') {
-    url.searchParams.delete('lang');
-  } else {
-    url.searchParams.set('lang', lang);
-  }
-  if (page) {
-    url.searchParams.set('page', page);
+  url.searchParams.delete('lang');
+  url.searchParams.delete('page');
+  if (page !== null) {
     url.hash = '';
-  } else {
-    url.searchParams.delete('page');
   }
-  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+  if (push) {
+    window.history.pushState({ page }, '', nextUrl);
+  } else {
+    window.history.replaceState({ page }, '', nextUrl);
+  }
 }
 
 export function syncSeoAndDocumentMeta(
@@ -101,7 +107,7 @@ export function syncSeoAndDocumentMeta(
   const t = TRANSLATIONS[lang];
   const legalT = LEGAL_TRANSLATIONS[lang];
   const meta = LANG_META[lang];
-  const canonicalHref = getCanonicalUrl(lang, page);
+  const canonicalHref = getCanonicalUrl();
 
   let pageTitle = t.seoTitle;
   let pageDesc = t.seoDescription;
@@ -146,19 +152,19 @@ export function syncSeoAndDocumentMeta(
     canonicalEl.setAttribute('href', canonicalHref);
   }
 
-  // Ensure x-default and all 10 hreflang links strictly reference CANONICAL_ORIGIN
+  // Keep x-default and all hreflang links fixed on the exact canonical URL without query parameters
   const xDefaultEl = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
   if (xDefaultEl) {
-    xDefaultEl.setAttribute('href', `${CANONICAL_ORIGIN}/`);
+    xDefaultEl.setAttribute('href', CANONICAL_URL);
   }
   for (const code of SUPPORTED_LANGS) {
     const altEl = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
     if (altEl) {
-      altEl.setAttribute('href', getCanonicalUrl(code, page));
+      altEl.setAttribute('href', CANONICAL_URL);
     }
   }
 
-  // Update dynamic JSON-LD (WebApplication + HowTo + FAQPage)
+  // Update dynamic JSON-LD (WebApplication + HowTo + FAQPage) pointing strictly to CANONICAL_URL
   const jsonLdEl = document.getElementById('roofsolarcue-jsonld');
   if (jsonLdEl) {
     const jsonLd = {
@@ -166,15 +172,23 @@ export function syncSeoAndDocumentMeta(
       '@graph': [
         {
           '@type': 'WebApplication',
-          '@id': `${canonicalHref}#webapp`,
+          '@id': `${CANONICAL_URL}#app`,
           name: t.seoTitle,
-          url: canonicalHref,
-          mainEntityOfPage: canonicalHref,
+          url: CANONICAL_URL,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': CANONICAL_URL,
+          },
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'All',
           inLanguage: lang,
           description: t.seoDescription,
           isAccessibleForFree: true,
+          publisher: {
+            '@type': 'Organization',
+            name: 'Bastelar Digital',
+            url: PARENT_SITE_URL,
+          },
           offers: {
             '@type': 'Offer',
             price: '0',
@@ -183,8 +197,11 @@ export function syncSeoAndDocumentMeta(
         },
         {
           '@type': 'HowTo',
+          '@id': `${CANONICAL_URL}#howto`,
           name: t.heroTitle,
           description: t.heroSubtitle,
+          url: CANONICAL_URL,
+          mainEntityOfPage: CANONICAL_URL,
           inLanguage: lang,
           step: [
             {
@@ -209,6 +226,9 @@ export function syncSeoAndDocumentMeta(
         },
         {
           '@type': 'FAQPage',
+          '@id': `${CANONICAL_URL}#faq`,
+          url: CANONICAL_URL,
+          mainEntityOfPage: CANONICAL_URL,
           inLanguage: lang,
           mainEntity: t.faqItems.map((item) => ({
             '@type': 'Question',

@@ -168,19 +168,19 @@ export const TRANSLATIONS_PART2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Transl
       },
       {
         q: 'هل يمكن طباعة التقرير؟',
-        a: 'نعم عبر زر طباعة التقرير بتصميم مخصص خالٍ من الإعلانات.',
+        a: 'نعم عبر زر طباعة التقرير بتصميم مخصص يخفي القوائم وأدوات التحكم.',
       },
     ],
     disclaimerTitle: 'إخلاء مسؤولية شفاف',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — محاكي الطاقة الشمسية والبطاريات',
     printReportHeader: 'RoofSolarCue — تقرير الاستهلاك الذاتي والعائد الاستثماري',
     printGeneratedOn: 'تم إنشاؤه محليًا في',
   },
 
   hi: {
-    seoTitle: 'RoofSolarCue — सोलर सेल्फ-कंजम्पशन, बैटरी और ROI पेबैक कैलकुलेटर',
+    seoTitle: 'RoofSolarCue — सोलर सेल्फ-कंजम्पशन, बैटरी और ROI पेबैक सिम्युलेटर',
     seoDescription:
       'छत के झुकाव, दिशा और छाया के आधार पर सोलर सेल्फ-कंजम्पशन, बैटरी बचत, नेट मीटरिंग और ROI पेबैक वर्षों की गणना करें। व्हाट्सएप पर शेयर करें।',
     navSimulator: 'सिम्युलेटर',
@@ -346,19 +346,19 @@ export const TRANSLATIONS_PART2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Transl
       },
       {
         q: 'प्रिंट रिपोर्ट में क्या दिखता है?',
-        a: 'RoofSolarCueSvg आरेख, तुलना तालिका और 25-वर्ष पेबैक सारांश बिना विज्ञापनों के।',
+        a: 'RoofSolarCueSvg आरेख, तुलना तालिका और 25-वर्ष पेबैक सारांश — मेनू और नियंत्रण स्वचालित रूप से छिपाकर।',
       },
     ],
     disclaimerTitle: 'पारदर्शी तकनीकी सूचना',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — सोलर सेल्फ-कंजम्पशन और बैटरी सिम्युलेटर',
     printReportHeader: 'RoofSolarCue — सोलर सेल्फ-कंजम्पशन और ROI रिपोर्ट',
     printGeneratedOn: 'स्थानीय रूप से निर्मित:',
   },
 
   ru: {
-    seoTitle: 'RoofSolarCue — Калькулятор солнечного самопотребления, АКБ и окупаемости ROI',
+    seoTitle: 'RoofSolarCue — Симулятор солнечного самопотребления, АКБ и окупаемости ROI',
     seoDescription:
       'Расчет солнечного самопотребления, экономии с батареей, компенсации излишков и срока окупаемости ROI по углу наклона, ориентации и затенению крыши. Отправка в WhatsApp.',
     navSimulator: 'Симулятор',
@@ -524,19 +524,19 @@ export const TRANSLATIONS_PART2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Transl
       },
       {
         q: 'Можно ли распечатать отчет?',
-        a: 'Да, кнопка «Печать отчета» формирует чистый документ без рекламы и меню.',
+        a: 'Да, кнопка «Печать отчета» формирует чистый документ без меню и панелей управления.',
       },
     ],
     disclaimerTitle: 'Прозрачное уведомление',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — Детерминированный симулятор СЭС и АКБ',
     printReportHeader: 'RoofSolarCue — Инженерный отчет по самопотреблению и ROI',
     printGeneratedOn: 'Создано локально',
   },
 
   zh: {
-    seoTitle: 'RoofSolarCue — 家用光伏自发自用、储能电池与回本周期计算器',
+    seoTitle: 'RoofSolarCue — 家用光伏自发自用、储能电池与回本周期模拟器',
     seoDescription:
       '根据屋顶倾角、朝向和遮阴模拟家用太阳能自发自用率、电池储能收益、余电上网补偿与ROI回本年限，支持WhatsApp一键分享对比。',
     navSimulator: '模拟器',
@@ -701,13 +701,13 @@ export const TRANSLATIONS_PART2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Transl
         a: '支持在浏览器 localStorage 中保存多个报价方案，并导出为 JSON 文件。',
       },
       {
-        q: '如何打印无广告的工程报告？',
-        a: '点击“打印报告”即可自动隐藏菜单和广告，输出整洁的 A4 报告。',
+        q: '如何打印整洁的工程报告？',
+        a: '点击“打印报告”即可自动隐藏菜单和控制栏，输出整洁的 A4 报告。',
       },
     ],
     disclaimerTitle: '透明工程声明',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — 确定性家用光伏与储能模拟器',
     printReportHeader: 'RoofSolarCue — 光伏自发自用与ROI工程报告',
     printGeneratedOn: '本地生成时间：',
@@ -872,7 +872,7 @@ export const TRANSLATIONS_PART2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Transl
       },
       {
         q: '入力データは外部に送信されますか？',
-        a: 'いいえ。すべてブラウザ内で完結し、AI APIやバックエンド通信は一切行いません。',
+        a: 'いいえ。すべてブラウザ内で完結し、外部APIやバックエンド通信は一切行いません。',
       },
       {
         q: '複数の業者見積を比較できますか？',
@@ -880,12 +880,12 @@ export const TRANSLATIONS_PART2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Transl
       },
       {
         q: '印刷用レイアウトはありますか？',
-        a: '上部の「レポート印刷」ボタンで広告や操作パネルを除いたA4レポートを出力できます。',
+        a: '上部の「レポート印刷」ボタンでメニューや操作パネルを除いたA4レポートを出力できます。',
       },
     ],
     disclaimerTitle: '透明性に関する注記',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — 決定論的 太陽光・蓄電池シミュレーター',
     printReportHeader: 'RoofSolarCue — 太陽光自家消費＆ROIシミュレーション報告書',
     printGeneratedOn: 'ローカル生成日時:',

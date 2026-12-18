@@ -4,7 +4,7 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
   en: {
     seoTitle: 'RoofSolarCue — Solar Self-Consumption, Battery & ROI Payback Simulator',
     seoDescription:
-      'Solar self-consumption, battery storage, surplus net-metering, and ROI payback calculator by roof tilt, orientation, and shading. Share scenarios via WhatsApp.',
+      'Solar self-consumption, battery storage, surplus net-metering, and ROI payback simulator by roof tilt, orientation, and shading. Share scenarios via WhatsApp.',
     navSimulator: 'Simulator',
     navComparison: 'Battery ROI',
     navSaved: 'Saved & JSON',
@@ -164,25 +164,25 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
       },
       {
         q: 'Does sharing my calculation via WhatsApp upload anything to a database?',
-        a: 'No. Every slider value is compressed into the #c= URL hash entirely inside your browser. Zero backend servers, logins, or AI APIs are involved.',
+        a: 'No. Every slider value is compressed into the #c= URL hash entirely inside your browser. Zero backend servers, logins, or external APIs are involved.',
       },
       {
         q: 'Can I print a clean report for an installer or bank loan?',
-        a: 'Yes. Click Print Report to generate an A4-formatted engineering summary showing the RoofSolarCueSvg schematic, system parameters, battery comparison, and 25-year payback table with menus and ads automatically hidden.',
+        a: 'Yes. Click Print Report to generate an A4-formatted engineering summary showing the RoofSolarCueSvg schematic, system parameters, battery comparison, and 25-year payback table with menus and controls automatically hidden.',
       },
     ],
     disclaimerTitle: 'Transparent Engineering Disclaimer',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — Deterministic Residential Solar & Battery Simulator',
     printReportHeader: 'RoofSolarCue — Engineering Self-Consumption & ROI Report',
     printGeneratedOn: 'Generated locally on',
   },
 
   es: {
-    seoTitle: 'RoofSolarCue — Calculadora Autoconsumo Solar, Baterías y Amortización ROI',
+    seoTitle: 'RoofSolarCue — Simulador Autoconsumo Solar, Baterías y Amortización ROI',
     seoDescription:
-      'Calculadora de autoconsumo solar con baterías, compensación de excedentes y años de amortización ROI según inclinación, orientación y sombra del tejado. Comparte por WhatsApp.',
+      'Simulador de autoconsumo solar con baterías, compensación de excedentes y años de amortización ROI según inclinación, orientación y sombra del tejado. Comparte por WhatsApp.',
     navSimulator: 'Simulador',
     navComparison: 'Batería vs Sin',
     navSaved: 'Guardados JSON',
@@ -346,12 +346,12 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
       },
       {
         q: '¿Puedo imprimir el informe para compararlo con ofertas de instaladores?',
-        a: 'Sí. El botón Imprimir Informe oculta menús y publicidad y genera una hoja técnica limpia con el esquema RoofSolarCueSvg, métricas con/sin batería y tabla de amortización a 25 años.',
+        a: 'Sí. El botón Imprimir Informe oculta menús y controles y genera una hoja técnica limpia con el esquema RoofSolarCueSvg, métricas con/sin batería y tabla de amortización a 25 años.',
       },
     ],
     disclaimerTitle: 'Aviso Técnico Transparente',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — Simulador Determinista de Autoconsumo Solar y Baterías',
     printReportHeader: 'RoofSolarCue — Informe Técnico de Autoconsumo Solar y ROI',
     printGeneratedOn: 'Generado localmente el',
@@ -529,17 +529,17 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
     ],
     disclaimerTitle: 'Avertissement Transparent',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — Simulateur Solaire & Batterie Déterministe',
     printReportHeader: 'RoofSolarCue — Rapport Technique Autoconsommation & ROI',
     printGeneratedOn: 'Généré localement le',
   },
 
   de: {
-    seoTitle: 'RoofSolarCue — Solar-Eigenverbrauch, Speicher & Amortisation Rechner',
+    seoTitle: 'RoofSolarCue — Solar-Eigenverbrauch, Speicher & Amortisation Simulator',
     seoDescription:
-      'Berechnen Sie Photovoltaik-Eigenverbrauch, Stromspeicher-Ersparnis, Einspeisevergütung und Amortisationszeit nach Dachneigung, Ausrichtung und Verschattung. Per WhatsApp teilen.',
-    navSimulator: 'Rechner',
+      'Simulieren Sie Photovoltaik-Eigenverbrauch, Stromspeicher-Ersparnis, Einspeisevergütung und Amortisationszeit nach Dachneigung, Ausrichtung und Verschattung. Per WhatsApp teilen.',
+    navSimulator: 'Simulator',
     navComparison: 'Speicher-ROI',
     navSaved: 'Speicher & JSON',
     navHardware: 'Hardware',
@@ -674,7 +674,7 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
         body: 'Entscheidend ist die Differenz zwischen Netzstrompreis und Einspeisevergütung. Je höher der Netzbezugspreis im Vergleich zur Vergütung, desto schneller amortisiert sich ein 5–10 kWh LiFePO4-Speicher.',
       },
       {
-        title: 'Amortisationsjahre ohne Schönrechnerei lesen',
+        title: 'Amortisationsjahre ohne Beschönigung lesen',
         body: 'Der Vergleich Mit vs. Ohne Speicher zeigt sofort die isolierte Amortisationszeit des Speichers sowie den 25-Jahre-Nettogewinn bei 0,5 % jährlicher Moduldegradation.',
       },
       {
@@ -685,7 +685,7 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
     faqTitle: 'Häufig gestellte Fragen',
     faqItems: [
       {
-        q: 'Berücksichtigt der Rechner Winter- und Sommermonate?',
+        q: 'Berücksichtigt der Simulator Winter- und Sommermonate?',
         a: 'Ja, Erzeugung und Verbrauch werden über 12 saisonale Monatsprofile berechnet.',
       },
       {
@@ -702,12 +702,12 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
       },
       {
         q: 'Gibt es eine saubere Druckansicht?',
-        a: 'Ja, über „Bericht drucken“ werden Navigation, Eingaberegler und Werbung ausgeblendet.',
+        a: 'Ja, über „Bericht drucken“ werden Navigation und Eingaberegler ausgeblendet.',
       },
     ],
     disclaimerTitle: 'Transparenter Hinweis',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — Deterministischer PV- & Speicher-Simulator',
     printReportHeader: 'RoofSolarCue — PV-Eigenverbrauch & Amortisationsbericht',
     printGeneratedOn: 'Lokal erstellt am',
@@ -879,13 +879,13 @@ export const TRANSLATIONS_PART1: Record<'en' | 'es' | 'fr' | 'de' | 'pt', Transl
         a: 'Não, tudo é codificado localmente no fragmento #c= da URL.',
       },
       {
-        q: 'Os links da loja são seguros?',
-        a: 'Apontam exclusivamente para a Amazon.es com divulgação transparente de afiliado.',
+        q: 'É necessário criar conta para utilizar o simulador?',
+        a: 'Não. Todo o funcionamento decorre localmente no navegador, sem contas, sem servidores externos e sem custos.',
       },
     ],
     disclaimerTitle: 'Aviso Técnico Transparente',
     disclaimerText:
-      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without AI API calls.',
+      '100% client-side solar self-consumption, battery, and ROI payback simulator with shareable WhatsApp links. Figures are indicative estimates for planning only and do not replace on-site engineering, local grid rules, or installer quotes; shared links are encoded in the URL without a backend, and all saved scenarios and notes run locally in your browser without external API calls.',
     footerCopyright: 'RoofSolarCue — Simulador Determinístico Solar e Baterias',
     printReportHeader: 'RoofSolarCue — Relatório Técnico de Autoconsumo e ROI',
     printGeneratedOn: 'Gerado localmente em',

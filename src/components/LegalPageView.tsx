@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
-import { ArrowLeft, ExternalLink, Mail, Send, ShieldCheck } from 'lucide-react';
-import { CONTACT_EMAIL, LegalPageKey, SupportedLang } from '../config/site';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, ExternalLink, Info, Mail, Send, ShieldCheck } from 'lucide-react';
+import { CONTACT_EMAIL, PRIVACY_POLICY_URL } from '../config/seo';
+import { LegalPageKey, SupportedLang } from '../config/site';
 import { LEGAL_TRANSLATIONS } from '../lib/legalTranslations';
 
 interface LegalPageViewProps {
   page: LegalPageKey;
   lang: SupportedLang;
+  canManageCookies: boolean;
   onBackToSimulator: () => void;
   onOpenCookieSettings: () => void;
   onNavigatePage: (page: LegalPageKey) => void;
@@ -14,6 +16,7 @@ interface LegalPageViewProps {
 export const LegalPageView: React.FC<LegalPageViewProps> = ({
   page,
   lang,
+  canManageCookies,
   onBackToSimulator,
   onOpenCookieSettings,
   onNavigatePage,
@@ -24,6 +27,10 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setTopic(LEGAL_TRANSLATIONS[lang].contactPage.topics[0]);
+  }, [lang]);
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,6 +100,18 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
               ))}
             </ul>
           </section>
+
+          <section className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-3">
+            <Info className="w-4 h-4 text-[#1E40AF] shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <h2 className="text-sm font-bold text-[#0F172A]">
+                {copy.aboutPage.methodologicalNoteTitle}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#334155] mt-1 leading-relaxed">
+                {copy.aboutPage.methodologicalNote}
+              </p>
+            </div>
+          </section>
         </div>
       )}
 
@@ -107,51 +126,30 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           </header>
 
           <div className="space-y-5">
-            {copy.privacyPage.sections.slice(0, 2).map((sec, idx) => (
+            {copy.privacyPage.sections.map((sec, idx) => (
               <section key={idx}>
                 <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">{sec.heading}</h2>
                 <p className="text-sm text-[#334155] mt-1.5 leading-relaxed">{sec.body}</p>
               </section>
             ))}
 
-            {/* Explicit Google AdSense & DoubleClick Cookie Clause */}
             <section className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-              <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">
-                {copy.privacyPage.adsenseHeading}
+              <h2 className="text-base font-bold text-[#0F172A]">
+                {copy.privacyPage.parentPolicyHeading}
               </h2>
-              <div className="mt-2 space-y-2.5 text-sm text-[#334155] leading-relaxed">
-                {copy.privacyPage.adsenseParagraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
+              <p className="text-sm text-[#334155] mt-1.5 leading-relaxed">
+                {copy.privacyPage.parentPolicyBody}
+              </p>
+              <div className="mt-3">
                 <a
-                  href="https://adssettings.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#1E40AF] hover:underline"
+                  href={PRIVACY_POLICY_URL}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E40AF] hover:underline"
                 >
-                  <span>{copy.privacyPage.adsSettingsLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://www.aboutads.info/choices/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#1E40AF] hover:underline"
-                >
-                  <span>{copy.privacyPage.aboutAdsLabel}</span>
+                  <span>{copy.privacyPage.parentPolicyLinkLabel}</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
             </section>
-
-            {copy.privacyPage.sections.slice(2).map((sec, idx) => (
-              <section key={idx}>
-                <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">{sec.heading}</h2>
-                <p className="text-sm text-[#334155] mt-1.5 leading-relaxed">{sec.body}</p>
-              </section>
-            ))}
           </div>
         </div>
       )}
@@ -167,6 +165,11 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           </header>
 
           <p className="text-sm text-[#334155] leading-relaxed">{copy.cookiesPage.intro}</p>
+
+          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-2.5 text-xs sm:text-sm text-[#334155] leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{copy.cookiesPage.noTrackingNotice}</span>
+          </div>
 
           <div className="overflow-x-auto border border-[#E2E8F0] rounded-xl">
             <table className="w-full text-xs sm:text-sm border-collapse">
@@ -193,15 +196,17 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
             </table>
           </div>
 
-          <div>
-            <button
-              type="button"
-              onClick={onOpenCookieSettings}
-              className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#1E40AF] hover:bg-[#1E3A8A] transition-colors cursor-pointer"
-            >
-              {copy.cookiesPage.manageBtn}
-            </button>
-          </div>
+          {canManageCookies && (
+            <div>
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#1E40AF] hover:bg-[#1E3A8A] transition-colors cursor-pointer"
+              >
+                {copy.cookiesPage.manageBtn}
+              </button>
+            </div>
+          )}
         </div>
       )}
 
